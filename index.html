@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Frameworks</title>
+  <style>
+   body {
+  background-color: #499195; /* Warna background*/
+  color: #333;
+}
+
+.card {
+  background: #ffffff;
+  border: none; /* Hilangkan border garis ganti dengan bayangan */
+  border-radius: 12px; /* Lebih bulat agar terlihat modern */
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Bayangan halus */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Animasi saat hover */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efek saat mouse mendekat */
+.card:hover {
+  transform: translateY(-4px); /* Kartu sedikit naik */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Bayangan lebih dalam */
+}
+
+.card img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  float: right;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); /* Bayangan pada logo */
+}
+
+.card h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.25rem;
+  color: #008080; /* Konsisten dengan warna h1 kamu */
+}
+
+.card p {
+  margin: 0 0 15px 0;
+  color: #666;
+  line-height: 1.5; /* Spasi antar baris agar lebih enak dibaca */
+  font-size: 14px;
+}
+
+.badge {
+  display: inline-block;
+  background: #e0f2f1; /* Warna hijau pucat agar serasi dengan tema */
+  color: #00695c;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  margin-right: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+    }
+  </style>
+</head>
+<body>
+  <h1>Diddy</h1>
+  <h2>Denver Wijaya</h2>
+  <h3>X-1</h3>
+  <h4>Reverse engineer</h4>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/P_Diddy_in_2000_%28cropped%29.jpg"/>
+  <div id="list">loading...</div>
+
+  <script>
+    async function loadFrameworks() {
+      var response = await fetch("https://pb-irc.artesparadox.net/api/collections/js_framework/records");
+      var data = await response.json();
+      var list = document.getElementById("list");
+
+      list.innerHTML = "";
+
+      data.items.forEach(function(fw) {
+        list.innerHTML += "<div class='card'>" +
+          "<img src='" + fw.logo + "' alt='" + fw.name + "'>" +
+          "<h2>" + fw.name + "</h2>" +
+          "<p>" + fw.description + "</p>" +
+          "<span class='badge'>Umur: " + fw.age + "</span>" +
+          "<span class='badge'>Complexitas: " + fw.complexity + "</span>" +
+          "</div>";
+      });
+    }
+
+    loadFrameworks();
+  </script>
+</body>
+</html>
